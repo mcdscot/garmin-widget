@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Garmin Dashboard Widget</string>
+    <string name="widget_name">Garmin Daily Dashboard</string>
+    <string name="widget_description">Responsive Garmin Connect daily metrics dashboard built for Samsung Galaxy Z Fold cover and unfolded screens.</string>
+    <string name="widget_loading">Loading Garmin dashboard…</string>
+</resources>

@@ -20,15 +20,22 @@ A native Android home-screen widget built with **Kotlin**, **Jetpack Glance (`Si
 
 Your Personal API Key and cached 24-hour JWT are encrypted at rest with **Android Keystore (AES-256-GCM)** inside Jetpack DataStore.
 
-## Build & Install on Your Galaxy Z Fold 8
+## Install on Your Galaxy Z Fold 8 (GitHub Releases)
 
-1. Open this folder in **Android Studio** (or install JDK 17 + Android SDK / the Android CLI plugin).
-2. Connect your Galaxy Z Fold 8 with USB Debugging enabled (or Wireless Debugging) and run `:app`, or build via Gradle:
-   ```bash
-   gradle assembleDebug
-   adb install -r app/build/outputs/apk/debug/app-debug.apk
-   ```
-3. Open **Garmin Dashboard Widget** on your phone (or drop the widget onto your home screen — it automatically launches setup):
-   - Tap **Open Garmin Connect Token Page** inside the app (or visit `https://connect.garmin.com/app/settings/personal-api-token`) to generate a Personal API Token.
-   - Paste the token using the in-app **Paste** button, choose your region & refresh interval, and tap **Save & Sync Now** (or tap **Load Demo Data** first to preview the widget layouts).
-   - Tap **Pin Widget** (or long-press your home screen → Widgets → **Garmin Daily Dashboard**). Place it on your cover screen and/or resize it full-width on your unfolded inner screen.
+The easiest way to install and keep the widget updated on your phone (no cables or ADB required):
+
+1. Open [GitHub Releases](https://github.com/mcdscot/garmin-widget/releases) on your Galaxy Z Fold 8.
+2. Download the latest signed `garmin-widget-vX.Y.Z.apk` and tap it to install (allow your browser or GitHub app to install unknown apps when prompted).
+3. Open **Garmin Dashboard Widget**:
+   - Tap **Open Garmin Connect Token Page** (or visit `https://connect.garmin.com/app/settings/personal-api-token`) to generate a Personal API Token.
+   - Paste the token using the in-app **Paste** button, choose your region & refresh interval, and tap **Save & Open Dashboard**.
+   - Tap **Pin Widget** (or long-press your home screen → Widgets → **Garmin Daily Dashboard**) to place it on your cover screen and/or resize it full-width on your unfolded inner screen.
+
+Future releases signed with the same GitHub Actions keystore upgrade cleanly in place without losing your saved API key. To publish a new release, push a version tag (`git tag v1.0.1 && git push origin v1.0.1`) or run the **Build & Release Android APK** workflow manually from GitHub Actions.
+
+## Local Build (Optional)
+
+```bash
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```

@@ -4,8 +4,9 @@ A native Android home-screen widget built with **Kotlin**, **Jetpack Glance (`Si
 
 ## Responsive Layouts for Samsung Galaxy Z Fold 8
 
-- **Passport Cover Screen (Folded, `< 400dp` width):** Stacked 2-column grid for Body Battery and Steps, compact 2×2 cards for Sleep, HRV, Resting HR, and Stress, plus a one-line latest activity footer.
-- **Full Inner Screen (Unfolded, `≥ 400dp` width):** 3-column daily dashboard featuring an intraday Body Battery sparkline curve, Steps progress with distance & active calories, Sleep score with a 4-stage color breakdown bar (Deep / Light / REM / Awake), HRV status with 7-day average and baseline range, Resting HR & Stress cards, and full Latest Activity details.
+- **Cover Screen Compact (`4×2`, `< 520dp` width, `< 260dp` height):** 2×2 equal-height grid showing Body Battery, Steps, Sleep (with stages bar), and a compact HRV / RHR / Stress vitals card.
+- **Cover Screen Standard & Tall (`4×3` default & `4×4`, `< 520dp` width, `≥ 260dp` height):** 2-column row-aligned dashboard with Body Battery sparkline, Steps progress, Sleep stages, HRV status, Resting HR & Stress, and a full-width Latest Activity footer (automatically revealing full subtitles and expanded vitals at `4×4` height).
+- **Full Inner Screen (Unfolded, `≥ 520dp` width):** Row-aligned 3-column × 2-row dashboard featuring an intraday Body Battery sparkline curve, Steps progress, Sleep score & 4-stage bar, HRV status, compact RHR & Stress tiles, and Latest Activity details — adapting cleanly between `8×2` compact and `8×3`/`8×4` detailed heights.
 
 ## Garmin Connect Personal API Endpoints Used
 

@@ -12,8 +12,8 @@ object WidgetChartRenderer {
         progress: Float,
         fillColor: Int,
         trackColor: Int = 0xFF1E293B.toInt(),
-        widthPx: Int = 360,
-        heightPx: Int = 18,
+        widthPx: Int = 200,
+        heightPx: Int = 12,
     ): Bitmap {
         val clamped = progress.coerceIn(0f, 1f)
         val bitmap = Bitmap.createBitmap(widthPx, heightPx, Bitmap.Config.ARGB_8888)
@@ -36,8 +36,8 @@ object WidgetChartRenderer {
         lightSeconds: Int,
         remSeconds: Int,
         awakeSeconds: Int,
-        widthPx: Int = 420,
-        heightPx: Int = 22,
+        widthPx: Int = 240,
+        heightPx: Int = 14,
     ): Bitmap {
         val bitmap = Bitmap.createBitmap(widthPx, heightPx, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
@@ -72,15 +72,15 @@ object WidgetChartRenderer {
     fun renderBodyBatterySparkline(
         points: List<Int>,
         strokeColor: Int = 0xFF38BDF8.toInt(),
-        widthPx: Int = 280,
-        heightPx: Int = 92,
+        widthPx: Int = 180,
+        heightPx: Int = 60,
     ): Bitmap {
         val bitmap = Bitmap.createBitmap(widthPx, heightPx, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         if (points.size < 2) return bitmap
 
-        val padX = 12f
-        val padY = 12f
+        val padX = 8f
+        val padY = 8f
         val drawW = widthPx - padX * 2
         val drawH = heightPx - padY * 2
         val stepX = drawW / (points.size - 1)
@@ -101,7 +101,7 @@ object WidgetChartRenderer {
         val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = strokeColor
             style = Paint.Style.STROKE
-            strokeWidth = 6f
+            strokeWidth = 4.5f
             strokeCap = Paint.Cap.ROUND
             strokeJoin = Paint.Join.ROUND
         }
@@ -111,7 +111,7 @@ object WidgetChartRenderer {
             color = strokeColor
             style = Paint.Style.FILL
         }
-        canvas.drawCircle(lastX, lastY, 8f, dotPaint)
+        canvas.drawCircle(lastX, lastY, 6f, dotPaint)
         return bitmap
     }
 }
